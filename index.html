@@ -328,7 +328,13 @@ try {
 }
 
 function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    return true;
+  } catch (error) {
+    console.error("Erreur de sauvegarde AVENOR :", error);
+    return false;
+  }
 }
 
 function resetData() {
