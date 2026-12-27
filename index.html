@@ -422,10 +422,97 @@ document.querySelectorAll("#navigation button").forEach(button => {
     });
 
     button.classList.add("active");
-
+if (button.dataset.page === "tasks") {
+  renderTasks();
+  document.getElementById("pageTitle").textContent = "Tasks";
+  return;
+}
     const page = pages[button.dataset.page];
     document.getElementById("pageTitle").textContent = page[0];
+function renderTasks() {
+  const container = document.getElementById("pageContent");
 
+  container.innerHTML = `
+    <div class="welcome">
+      <h2>Task management</h2>
+      <p>Organisez vos priorités et suivez votre progression.</p>
+    </div>
+
+    <div class="content-panel">
+      <h2>Nouvelle tâche</h2>
+
+      <input id="taskTitle" type="text"
+        placeholder="Nom de la tâche">
+
+      <textarea id="taskDescription"
+        placeholder="Description"></textarea>
+
+      <select id="taskPriority">
+        <option value="normal">Normale</option>
+        <option value="high">Haute</option>
+        <option value="low">Basse</option>
+      </select>
+
+      <button onclick="createTask()">
+        Ajouter la tâche
+      </button>
+    </div>
+
+    <div class="content-panel" style="margin-top:20px">
+      <h2>Mes tâches</h2>
+      <div id="taskList"></div>
+    </div>
+  `;
+
+  displayTasks();
+}
+
+function createTask() {
+  const title = document.getElementById("taskTitle").value.trim();
+  const description = document.getElementById("taskDescription").value;
+  const priority = document.getElementById("taskPriority").value;
+
+  if (!title) {
+    alert("Veuillez saisir un nom de tâche.");
+    return;
+  }
+
+  addTask(title, description, priority);
+  renderTasks();
+}
+
+function displayTasks() {
+  const list = document.getElementById("taskList");
+
+  if (!db.tasks.length) {
+    list.innerHTML = "<p>Aucune tâche pour le moment.</p>";
+    return;
+  }
+
+  list.innerHTML = db.tasks.map(task => `
+    <div style="padding:15px 0;border-bottom:1px solid #292323">
+      <strong>${escapeHTML(task.title)}</strong>
+      <p>${escapeHTML(task.description)}</p>
+      <small>${task.priority}</small>
+      <button onclick="toggleTask('${task.id}');displayTasks()">
+        ${task.done ? "Réouvrir" : "Terminer"}
+      </button>
+      <button onclick="deleteTask('${task.id}');displayTasks()">
+        Supprimer
+      </button>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
     document.getElementById("pageContent").innerHTML = `
       <div class="welcome">
         <h2>${page[0]}</h2>
