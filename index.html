@@ -306,6 +306,35 @@ h2 {
 
 <script>
 const pages = {
+  const STORAGE_KEY = "avenor_database_v1";
+
+const emptyData = {
+  tasks: [],
+  money: [],
+  events: [],
+  projects: [],
+  notes: [],
+  knowledge: [],
+  budget: 0,
+  workspace: "AVENOR"
+};
+
+let db;
+
+try {
+  db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(emptyData);
+} catch (error) {
+  db = structuredClone(emptyData);
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+}
+
+function resetData() {
+  db = structuredClone(emptyData);
+  saveData();
+}
   dashboard: ["Dashboard", "Votre espace central de pilotage."],
   tasks: ["Tasks", "Organisez et suivez vos tâches."],
   finance: ["Finance", "Suivez vos revenus, dépenses et budgets."],
