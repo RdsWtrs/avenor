@@ -275,12 +275,28 @@ h2 {
       <h2>Bienvenue sur AVENOR.</h2>
       <p>Votre deuxième cerveau. Un espace centralisé pour organiser vos projets, vos connaissances, vos tâches et vos finances.</p>
     </div>
+<div class="stats">
+  <div class="card">
+    <small>Tasks</small>
+    <strong id="taskCount">0</strong>
+  </div>
 
-    <div class="stats">
-      <div class="card">
-        <small>Tasks</small>
-        <strong>0</strong>
-      </div>
+  <div class="card">
+    <small>Projects</small>
+    <strong id="projectCount">0</strong>
+  </div>
+
+  <div class="card">
+    <small>Notes</small>
+    <strong id="noteCount">0</strong>
+  </div>
+
+  <div class="card">
+    <small>Events</small>
+    <strong id="eventCount">0</strong>
+  </div>
+</div>
+  
       <div class="card">
         <small>Projects</small>
         <strong>0</strong>
@@ -305,6 +321,40 @@ h2 {
 </div>
 
 <script>
+  function addTask(title, description = "", priority = "normal") {
+  const task = {
+    id: Date.now().toString(),
+    title,
+    description,
+    priority,
+    done: false,
+    createdAt: new Date().toISOString()
+  };
+
+  db.tasks.push(task);
+  saveData();
+  updateDashboard();
+
+  return task;
+}
+
+function toggleTask(id) {
+  const task = db.tasks.find(task => task.id === id);
+
+  if (!task) return;
+
+  task.done = !task.done;
+
+  saveData();
+  updateDashboard();
+}
+
+function deleteTask(id) {
+  db.tasks = db.tasks.filter(task => task.id !== id);
+
+  saveData();
+  updateDashboard();
+}
 const pages = {
   const STORAGE_KEY = "avenor_database_v1";
 
@@ -350,7 +400,21 @@ function resetData() {
   knowledge: ["Knowledge", "Construisez votre base de connaissances."],
   settings: ["Settings", "Configurez votre espace AVENOR."]
 };
+function updateDashboard() {
+  document.getElementById("taskCount").textContent =
+    db.tasks.length;
 
+  document.getElementById("projectCount").textContent =
+    db.projects.length;
+
+  document.getElementById("noteCount").textContent =
+    db.notes.length;
+
+  document.getElementById("eventCount").textContent =
+    db.events.length;
+}
+
+updateDashboard();
 document.querySelectorAll("#navigation button").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll("#navigation button").forEach(item => {
