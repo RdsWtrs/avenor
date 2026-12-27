@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>AVENOR — Personal OS</title>
+
+<style>
+:root {
+  --bg: #090909;
+  --panel: #111111;
+  --panel2: #171515;
+  --border: #292323;
+  --text: #f2eeee;
+  --muted: #898080;
+  --accent: #792d40;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 235px;
+  padding: 30px 18px;
+  border-right: 1px solid var(--border);
+  background: #0c0b0b;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  margin-bottom: 45px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav-label {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 25px 10px 12px;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+nav button {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  padding: 13px 12px;
+  text-align: left;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+nav button:hover,
+nav button.active {
+  background: #27171c;
+  color: white;
+}
+
+nav button.active {
+  border-left: 2px solid var(--accent);
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 38px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  gap: 15px;
+}
+
+.topbar p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.status {
+  color: #b7a3a8;
+  font-size: 11px;
+  border: 1px solid var(--border);
+  padding: 9px 13px;
+  border-radius: 20px;
+}
+
+h1 {
+  font-size: 27px;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: 17px;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.welcome {
+  padding: 28px;
+  background: linear-gradient(120deg, #211318, #111111);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.welcome p {
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.card small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.card strong {
+  display: block;
+  font-size: 25px;
+  margin-top: 15px;
+}
+
+.content-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  min-height: 180px;
+}
+
+.content-panel p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media(max-width: 850px) {
+  .sidebar {
+    width: 190px;
+  }
+  main {
+    padding: 25px;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .app {
+    display: block;
+    padding-bottom: 75px;
+  }
+  .sidebar {
+    width: 100%;
+    padding: 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    margin-bottom: 15px;
+  }
+  .nav-label {
+    display: none;
+  }
+  nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 5px;
+  }
+  nav button {
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 10px;
+  }
+  main {
+    padding: 22px 16px;
+  }
+  .topbar {
+    margin-bottom: 25px;
+  }
+  .status {
+    display: none;
+  }
+  .stats {
+    gap: 10px;
+  }
+  .card {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo">AVENOR<span>.</span></div>
+
+  <div class="nav-label">WORKSPACE</div>
+
+  <nav id="navigation">
+    <button class="active" data-page="dashboard">◈ Dashboard</button>
+    <button data-page="tasks">✓ Tasks</button>
+    <button data-page="finance">€ Finance</button>
+    <button data-page="projects">▣ Projects</button>
+    <button data-page="notes">▤ Notes</button>
+    <button data-page="calendar">▦ Calendar</button>
+    <button data-page="knowledge">◇ Knowledge</button>
+    <button data-page="settings">⚙ Settings</button>
+  </nav>
+</aside>
+
+<main>
+  <header class="topbar">
+    <div>
+      <h1 id="pageTitle">Dashboard</h1>
+      <p>Votre espace personnel.</p>
+    </div>
+    <div class="status">PERSONAL OS · 2.0</div>
+  </header>
+
+  <section id="pageContent">
+    <div class="welcome">
+      <h2>Bienvenue sur AVENOR.</h2>
+      <p>Votre deuxième cerveau. Un espace centralisé pour organiser vos projets, vos connaissances, vos tâches et vos finances.</p>
+    </div>
+
+    <div class="stats">
+      <div class="card">
+        <small>Tasks</small>
+        <strong>0</strong>
+      </div>
+      <div class="card">
+        <small>Projects</small>
+        <strong>0</strong>
+      </div>
+      <div class="card">
+        <small>Notes</small>
+        <strong>0</strong>
+      </div>
+      <div class="card">
+        <small>Events</small>
+        <strong>0</strong>
+      </div>
+    </div>
+
+    <div class="content-panel">
+      <h2>Workspace overview</h2>
+      <p>Votre tableau de bord sera progressivement enrichi avec vos données et vos activités.</p>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<script>
+const pages = {
+  dashboard: ["Dashboard", "Votre espace central de pilotage."],
+  tasks: ["Tasks", "Organisez et suivez vos tâches."],
+  finance: ["Finance", "Suivez vos revenus, dépenses et budgets."],
+  projects: ["Projects", "Centralisez vos projets et décisions."],
+  notes: ["Notes", "Capturez et retrouvez vos idées."],
+  calendar: ["Calendar", "Organisez vos rendez-vous et échéances."],
+  knowledge: ["Knowledge", "Construisez votre base de connaissances."],
+  settings: ["Settings", "Configurez votre espace AVENOR."]
+};
+
+document.querySelectorAll("#navigation button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("#navigation button").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const page = pages[button.dataset.page];
+    document.getElementById("pageTitle").textContent = page[0];
+
+    document.getElementById("pageContent").innerHTML = `
+      <div class="welcome">
+        <h2>${page[0]}</h2>
+        <p>${page[1]}</p>
+      </div>
+      <div class="content-panel">
+        <h2>${page[0]} — Workspace</h2>
+        <p>Ce module sera développé progressivement.</p>
+      </div>
+    `;
+  });
+});
+</script>
+
+</body>
+</html>
