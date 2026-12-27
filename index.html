@@ -9,233 +9,299 @@
 
 <style>
 :root {
-  --bg: #090909;
-  --panel: #111111;
-  --panel2: #171515;
-  --border: #292323;
-  --text: #f2eeee;
-  --muted: #898080;
-  --accent: #792d40;
+  --bg:#090909;
+  --panel:#111111;
+  --panel2:#171515;
+  --border:#292323;
+  --text:#f2eeee;
+  --muted:#898080;
+  --accent:#792d40;
+  --accent-light:#a34b61;
 }
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
 }
 
 .app {
-  display: flex;
-  min-height: 100vh;
+  display:flex;
+  min-height:100vh;
 }
 
 .sidebar {
-  width: 235px;
-  padding: 30px 18px;
-  border-right: 1px solid var(--border);
-  background: #0c0b0b;
-  flex-shrink: 0;
+  width:235px;
+  padding:30px 18px;
+  border-right:1px solid var(--border);
+  background:#0c0b0b;
+  flex-shrink:0;
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: 5px;
-  margin-bottom: 45px;
+  font-size:25px;
+  font-weight:700;
+  letter-spacing:5px;
+  margin-bottom:45px;
 }
 
 .logo span {
-  color: var(--accent);
+  color:var(--accent);
 }
 
 .nav-label {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin: 25px 10px 12px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  margin:25px 10px 12px;
 }
 
 nav {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
 }
 
 nav button {
-  background: transparent;
-  color: var(--muted);
-  border: 0;
-  padding: 13px 12px;
-  text-align: left;
-  border-radius: 7px;
-  cursor: pointer;
-  font-size: 14px;
+  background:transparent;
+  color:var(--muted);
+  border:0;
+  padding:13px 12px;
+  text-align:left;
+  border-radius:7px;
+  cursor:pointer;
+  font-size:14px;
 }
 
 nav button:hover,
 nav button.active {
-  background: #27171c;
-  color: white;
+  background:#27171c;
+  color:white;
 }
 
 nav button.active {
-  border-left: 2px solid var(--accent);
+  border-left:2px solid var(--accent);
 }
 
 main {
-  flex: 1;
-  min-width: 0;
-  padding: 38px;
+  flex:1;
+  min-width:0;
+  padding:38px;
 }
 
 .topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 40px;
-  gap: 15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:35px;
+  gap:15px;
 }
 
 .topbar p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 7px;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:7px;
 }
 
 .status {
-  color: #b7a3a8;
-  font-size: 11px;
-  border: 1px solid var(--border);
-  padding: 9px 13px;
-  border-radius: 20px;
+  color:#b7a3a8;
+  font-size:11px;
+  border:1px solid var(--border);
+  padding:9px 13px;
+  border-radius:20px;
 }
 
 h1 {
-  font-size: 27px;
-  font-weight: 500;
+  font-size:27px;
+  font-weight:500;
 }
 
 h2 {
-  font-size: 17px;
-  margin-bottom: 18px;
-  font-weight: 500;
+  font-size:17px;
+  margin-bottom:18px;
+  font-weight:500;
+}
+
+p {
+  line-height:1.6;
 }
 
 .welcome {
-  padding: 28px;
-  background: linear-gradient(120deg, #211318, #111111);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  margin-bottom: 25px;
+  padding:28px;
+  background:linear-gradient(120deg,#211318,#111111);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:25px;
 }
 
 .welcome p {
-  color: var(--muted);
-  margin-top: 12px;
-  line-height: 1.6;
-  font-size: 14px;
+  color:var(--muted);
+  margin-top:12px;
+  font-size:14px;
 }
 
 .stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 15px;
-  margin-bottom: 30px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:30px;
 }
 
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 20px;
-  min-width: 0;
+.card,
+.content-panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:22px;
+  min-width:0;
 }
 
 .card small {
-  color: var(--muted);
-  font-size: 12px;
+  color:var(--muted);
+  font-size:12px;
 }
 
 .card strong {
-  display: block;
-  font-size: 25px;
-  margin-top: 15px;
+  display:block;
+  font-size:25px;
+  margin-top:15px;
 }
 
 .content-panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 24px;
-  min-height: 180px;
+  margin-bottom:20px;
 }
 
 .content-panel p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.7;
+  color:var(--muted);
+  font-size:14px;
 }
 
-@media(max-width: 850px) {
+input,
+textarea,
+select {
+  display:block;
+  width:100%;
+  margin:12px 0;
+  padding:13px;
+  background:#0b0b0b;
+  border:1px solid var(--border);
+  border-radius:7px;
+  color:var(--text);
+  font:inherit;
+}
+
+textarea {
+  min-height:90px;
+  resize:vertical;
+}
+
+button.action {
+  background:var(--accent);
+  color:white;
+  border:0;
+  padding:11px 16px;
+  border-radius:7px;
+  cursor:pointer;
+  margin:5px 5px 5px 0;
+}
+
+button.action:hover {
+  background:var(--accent-light);
+}
+
+button.secondary {
+  background:#292323;
+}
+
+.task-item {
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.task-item:last-child {
+  border-bottom:0;
+}
+
+.task-item p {
+  margin:7px 0;
+}
+
+.task-done strong {
+  text-decoration:line-through;
+  color:var(--muted);
+}
+
+.task-meta {
+  font-size:11px;
+  color:var(--muted);
+  margin:8px 0;
+}
+
+.empty {
+  color:var(--muted);
+  font-size:14px;
+  padding:10px 0;
+}
+
+@media(max-width:850px) {
   .sidebar {
-    width: 190px;
+    width:190px;
   }
   main {
-    padding: 25px;
+    padding:25px;
   }
   .stats {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns:repeat(2,1fr);
   }
 }
 
-@media(max-width: 600px) {
+@media(max-width:600px) {
   .app {
-    display: block;
-    padding-bottom: 75px;
+    display:block;
   }
   .sidebar {
-    width: 100%;
-    padding: 18px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
+    width:100%;
+    padding:18px;
+    border-right:0;
+    border-bottom:1px solid var(--border);
   }
   .logo {
-    margin-bottom: 15px;
+    margin-bottom:15px;
   }
   .nav-label {
-    display: none;
+    display:none;
   }
   nav {
-    flex-direction: row;
-    overflow-x: auto;
-    gap: 5px;
+    flex-direction:row;
+    overflow-x:auto;
+    gap:5px;
   }
   nav button {
-    white-space: nowrap;
-    font-size: 12px;
-    padding: 10px;
+    white-space:nowrap;
+    font-size:12px;
+    padding:10px;
   }
   main {
-    padding: 22px 16px;
+    padding:22px 16px;
   }
   .topbar {
-    margin-bottom: 25px;
+    margin-bottom:25px;
   }
   .status {
-    display: none;
+    display:none;
   }
   .stats {
-    gap: 10px;
+    gap:10px;
   }
   .card {
-    padding: 15px;
+    padding:15px;
   }
 }
 </style>
@@ -246,7 +312,6 @@ h2 {
 
 <aside class="sidebar">
   <div class="logo">AVENOR<span>.</span></div>
-
   <div class="nav-label">WORKSPACE</div>
 
   <nav id="navigation">
@@ -270,44 +335,153 @@ h2 {
     <div class="status">PERSONAL OS · 2.0</div>
   </header>
 
-  <section id="pageContent">
+  <section id="pageContent"></section>
+</main>
+
+</div>
+
+<script>
+/* =================================
+   AVENOR — DATA STORAGE
+================================= */
+
+const STORAGE_KEY = "avenor_database_v1";
+
+const emptyData = {
+  tasks: [],
+  money: [],
+  events: [],
+  projects: [],
+  notes: [],
+  knowledge: [],
+  budget: 0,
+  workspace: "AVENOR"
+};
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) return JSON.parse(JSON.stringify(emptyData));
+
+    const data = JSON.parse(saved);
+
+    return {
+      ...emptyData,
+      ...data,
+      tasks: Array.isArray(data.tasks) ? data.tasks : [],
+      money: Array.isArray(data.money) ? data.money : [],
+      events: Array.isArray(data.events) ? data.events : [],
+      projects: Array.isArray(data.projects) ? data.projects : [],
+      notes: Array.isArray(data.notes) ? data.notes : [],
+      knowledge: Array.isArray(data.knowledge) ? data.knowledge : []
+    };
+  } catch (error) {
+    console.error("Erreur de chargement :", error);
+    return JSON.parse(JSON.stringify(emptyData));
+  }
+}
+
+let db = loadData();
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    return true;
+  } catch (error) {
+    console.error("Erreur de sauvegarde :", error);
+    alert("Impossible de sauvegarder les données.");
+    return false;
+  }
+}
+
+/* =================================
+   GENERAL FUNCTIONS
+================================= */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function createId() {
+  return Date.now().toString(36) +
+    Math.random().toString(36).slice(2,7);
+}
+
+/* =================================
+   PAGE DEFINITIONS
+================================= */
+
+const pages = {
+  dashboard: ["Dashboard","Votre espace central de pilotage."],
+  tasks: ["Tasks","Organisez et suivez vos tâches."],
+  finance: ["Finance","Suivez vos revenus, dépenses et budgets."],
+  projects: ["Projects","Centralisez vos projets et décisions."],
+  notes: ["Notes","Capturez et retrouvez vos idées."],
+  calendar: ["Calendar","Organisez vos rendez-vous et échéances."],
+  knowledge: ["Knowledge","Construisez votre base de connaissances."],
+  settings: ["Settings","Configurez votre espace AVENOR."]
+};
+
+/* =================================
+   DASHBOARD
+================================= */
+
+function updateDashboard() {
+  const taskCount = document.getElementById("taskCount");
+  const projectCount = document.getElementById("projectCount");
+  const noteCount = document.getElementById("noteCount");
+  const eventCount = document.getElementById("eventCount");
+
+  if (taskCount) {
+    taskCount.textContent = db.tasks.filter(t => !t.done).length;
+  }
+
+  if (projectCount) {
+    projectCount.textContent = db.projects.length;
+  }
+
+  if (noteCount) {
+    noteCount.textContent = db.notes.length;
+  }
+
+  if (eventCount) {
+    eventCount.textContent = db.events.length;
+  }
+}
+
+function renderDashboard() {
+  document.getElementById("pageContent").innerHTML = `
     <div class="welcome">
       <h2>Bienvenue sur AVENOR.</h2>
-      <p>Votre deuxième cerveau. Un espace centralisé pour organiser vos projets, vos connaissances, vos tâches et vos finances.</p>
+      <p>
+        Votre deuxième cerveau. Un espace centralisé pour organiser
+        vos projets, vos connaissances, vos tâches et vos finances.
+      </p>
     </div>
-<div class="stats">
-  <div class="card">
-    <small>Tasks</small>
-    <strong id="taskCount">0</strong>
-  </div>
 
-  <div class="card">
-    <small>Projects</small>
-    <strong id="projectCount">0</strong>
-  </div>
-
-  <div class="card">
-    <small>Notes</small>
-    <strong id="noteCount">0</strong>
-  </div>
-
-  <div class="card">
-    <small>Events</small>
-    <strong id="eventCount">0</strong>
-  </div>
-</div>
-  
+    <div class="stats">
+      <div class="card">
+        <small>Tasks restantes</small>
+        <strong id="taskCount">0</strong>
+      </div>
       <div class="card">
         <small>Projects</small>
-        <strong>0</strong>
+        <strong id="projectCount">0</strong>
       </div>
       <div class="card">
         <small>Notes</small>
-        <strong>0</strong>
+        <strong id="noteCount">0</strong>
       </div>
       <div class="card">
         <small>Events</small>
-        <strong>0</strong>
+        <strong id="eventCount">0</strong>
       </div>
     </div>
 
@@ -315,15 +489,18 @@ h2 {
       <h2>Workspace overview</h2>
       <p>Votre tableau de bord sera progressivement enrichi avec vos données et vos activités.</p>
     </div>
-  </section>
-</main>
+  `;
 
-</div>
+  updateDashboard();
+}
 
-<script>
-  function addTask(title, description = "", priority = "normal") {
+/* =================================
+   TASK MANAGEMENT
+================================= */
+
+function addTask(title, description = "", priority = "normal") {
   const task = {
-    id: Date.now().toString(),
+    id: createId(),
     title,
     description,
     priority,
@@ -339,137 +516,23 @@ h2 {
 }
 
 function toggleTask(id) {
-  const task = db.tasks.find(task => task.id === id);
-
+  const task = db.tasks.find(t => t.id === id);
   if (!task) return;
 
   task.done = !task.done;
-
   saveData();
-  updateDashboard();
+  renderTasks();
 }
 
 function deleteTask(id) {
-  db.tasks = db.tasks.filter(task => task.id !== id);
-
+  db.tasks = db.tasks.filter(t => t.id !== id);
   saveData();
-  updateDashboard();
-}
-const pages = {
-  const STORAGE_KEY = "avenor_database_v1";
-
-const emptyData = {
-  tasks: [],
-  money: [],
-  events: [],
-  projects: [],
-  notes: [],
-  knowledge: [],
-  budget: 0,
-  workspace: "AVENOR"
-};
-
-let db;
-
-try {
-  db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(emptyData);
-} catch (error) {
-  db = structuredClone(emptyData);
-}
-
-function saveData() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-    return true;
-  } catch (error) {
-    console.error("Erreur de sauvegarde AVENOR :", error);
-    return false;
-  }
-}
-
-function resetData() {
-  db = structuredClone(emptyData);
-  saveData();
-}
-  dashboard: ["Dashboard", "Votre espace central de pilotage."],
-  tasks: ["Tasks", "Organisez et suivez vos tâches."],
-  finance: ["Finance", "Suivez vos revenus, dépenses et budgets."],
-  projects: ["Projects", "Centralisez vos projets et décisions."],
-  notes: ["Notes", "Capturez et retrouvez vos idées."],
-  calendar: ["Calendar", "Organisez vos rendez-vous et échéances."],
-  knowledge: ["Knowledge", "Construisez votre base de connaissances."],
-  settings: ["Settings", "Configurez votre espace AVENOR."]
-};
-function updateDashboard() {
-  document.getElementById("taskCount").textContent =
-    db.tasks.length;
-
-  document.getElementById("projectCount").textContent =
-    db.projects.length;
-
-  document.getElementById("noteCount").textContent =
-    db.notes.length;
-
-  document.getElementById("eventCount").textContent =
-    db.events.length;
-}
-
-updateDashboard();
-document.querySelectorAll("#navigation button").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll("#navigation button").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    button.classList.add("active");
-if (button.dataset.page === "tasks") {
   renderTasks();
-  document.getElementById("pageTitle").textContent = "Tasks";
-  return;
-}
-    const page = pages[button.dataset.page];
-    document.getElementById("pageTitle").textContent = page[0];
-function renderTasks() {
-  const container = document.getElementById("pageContent");
-
-  container.innerHTML = `
-    <div class="welcome">
-      <h2>Task management</h2>
-      <p>Organisez vos priorités et suivez votre progression.</p>
-    </div>
-
-    <div class="content-panel">
-      <h2>Nouvelle tâche</h2>
-
-      <input id="taskTitle" type="text"
-        placeholder="Nom de la tâche">
-
-      <textarea id="taskDescription"
-        placeholder="Description"></textarea>
-
-      <select id="taskPriority">
-        <option value="normal">Normale</option>
-        <option value="high">Haute</option>
-        <option value="low">Basse</option>
-      </select>
-
-      <button onclick="createTask()">
-        Ajouter la tâche
-      </button>
-    </div>
-
-    <div class="content-panel" style="margin-top:20px">
-      <h2>Mes tâches</h2>
-      <div id="taskList"></div>
-    </div>
-  `;
-
-  displayTasks();
 }
 
 function createTask() {
   const title = document.getElementById("taskTitle").value.trim();
-  const description = document.getElementById("taskDescription").value;
+  const description = document.getElementById("taskDescription").value.trim();
   const priority = document.getElementById("taskPriority").value;
 
   if (!title) {
@@ -481,51 +544,135 @@ function createTask() {
   renderTasks();
 }
 
+function renderTasks() {
+  document.getElementById("pageContent").innerHTML = `
+    <div class="welcome">
+      <h2>Task management</h2>
+      <p>Organisez vos priorités et suivez votre progression.</p>
+    </div>
+
+    <div class="content-panel">
+      <h2>Nouvelle tâche</h2>
+
+      <input id="taskTitle" type="text" placeholder="Nom de la tâche">
+
+      <textarea id="taskDescription" placeholder="Description"></textarea>
+
+      <select id="taskPriority">
+        <option value="normal">Priorité normale</option>
+        <option value="high">Priorité haute</option>
+        <option value="low">Priorité basse</option>
+      </select>
+
+      <button class="action" id="addTaskButton">Ajouter la tâche</button>
+    </div>
+
+    <div class="content-panel">
+      <h2>Mes tâches</h2>
+      <div id="taskList"></div>
+    </div>
+  `;
+
+  document.getElementById("addTaskButton").addEventListener("click", createTask);
+
+  displayTasks();
+}
+
 function displayTasks() {
   const list = document.getElementById("taskList");
 
   if (!db.tasks.length) {
-    list.innerHTML = "<p>Aucune tâche pour le moment.</p>";
+    list.innerHTML = '<p class="empty">Aucune tâche pour le moment.</p>';
     return;
   }
 
   list.innerHTML = db.tasks.map(task => `
-    <div style="padding:15px 0;border-bottom:1px solid #292323">
+    <div class="task-item ${task.done ? "task-done" : ""}">
       <strong>${escapeHTML(task.title)}</strong>
       <p>${escapeHTML(task.description)}</p>
-      <small>${task.priority}</small>
-      <button onclick="toggleTask('${task.id}');displayTasks()">
+
+      <div class="task-meta">
+        Priorité : ${escapeHTML(task.priority)}
+        · ${task.done ? "Terminée" : "En cours"}
+      </div>
+
+      <button class="action" data-toggle="${escapeHTML(task.id)}">
         ${task.done ? "Réouvrir" : "Terminer"}
       </button>
-      <button onclick="deleteTask('${task.id}');displayTasks()">
+
+      <button class="action secondary" data-delete="${escapeHTML(task.id)}">
         Supprimer
       </button>
     </div>
   `).join("");
+
+  list.querySelectorAll("[data-toggle]").forEach(button => {
+    button.addEventListener("click", () => toggleTask(button.dataset.toggle));
+  });
+
+  list.querySelectorAll("[data-delete]").forEach(button => {
+    button.addEventListener("click", () => {
+      if (confirm("Supprimer cette tâche ?")) {
+        deleteTask(button.dataset.delete);
+      }
+    });
+  });
 }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+/* =================================
+   OTHER MODULES — PLACEHOLDERS
+================================= */
+
+function renderPlaceholder(page) {
+  const content = document.getElementById("pageContent");
+
+  content.innerHTML = `
+    <div class="welcome">
+      <h2>${escapeHTML(pages[page][0])}</h2>
+      <p>${escapeHTML(pages[page][1])}</p>
+    </div>
+
+    <div class="content-panel">
+      <h2>${escapeHTML(pages[page][0])} — Workspace</h2>
+      <p>Ce module sera développé progressivement.</p>
+    </div>
+  `;
 }
-    document.getElementById("pageContent").innerHTML = `
-      <div class="welcome">
-        <h2>${page[0]}</h2>
-        <p>${page[1]}</p>
-      </div>
-      <div class="content-panel">
-        <h2>${page[0]} — Workspace</h2>
-        <p>Ce module sera développé progressivement.</p>
-      </div>
-    `;
+
+/* =================================
+   NAVIGATION
+================================= */
+
+function navigate(page) {
+  if (!pages[page]) return;
+
+  document.querySelectorAll("#navigation button").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === page);
+  });
+
+  document.getElementById("pageTitle").textContent = pages[page][0];
+
+  if (page === "dashboard") {
+    renderDashboard();
+  } else if (page === "tasks") {
+    renderTasks();
+  } else {
+    renderPlaceholder(page);
+  }
+}
+
+document.querySelectorAll("#navigation button").forEach(button => {
+  button.addEventListener("click", () => {
+    navigate(button.dataset.page);
   });
 });
-</script>
 
+/* =================================
+   INITIALIZATION
+================================= */
+
+renderDashboard();
+
+</script>
 </body>
 </html>
