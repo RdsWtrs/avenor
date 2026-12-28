@@ -1811,7 +1811,11 @@ case "projects":
 /* ==========================================
    EVENT DELEGATION
 ========================================== */
-
+document.addEventListener("input", event => {
+  if (event.target.id === "knowledgeSearch") {
+    displayKnowledge();
+  }
+});
 document.addEventListener("click", event => {
   const navButton = event.target.closest("#navigation button");
 
