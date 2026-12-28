@@ -1199,6 +1199,154 @@ function deleteEvent(id) {
   if (saveData()) renderCalendar();
 }
 
+/* ==========================================
+   KNOWLEDGE MODULE
+========================================== */
+
+let editingKnowledgeId = null;
+
+function renderKnowledge() {
+  const item = db.knowledge.find(
+    entry => entry.id === editingKnowledgeId
+  );
+
+  getElement("pageContent").innerHTML = `
+    <div class="welcome">
+      <h2>Knowledge base</h2>
+      <p>Centralisez vos connaissances, ressources et informations utiles.</p>
+    </div>
+
+    <div class="content-panel">
+      <h2>${item ? "Modifier une information" : "Nouvelle information"}</h2>
+
+      <input id="knowledgeTitle" type="text"
+        placeholder="Titre"
+        value="${item ? escapeHTML(item.title) : ""}">
+
+      <input id="knowledgeCategory" type="text"
+        placeholder="Catégorie (ex : Travail, Musique, Formation)"
+        value="${item ? escapeHTML(item.category || "") : ""}">
+
+      <textarea id="knowledgeContent"
+        placeholder="Contenu de l'information">${item ? escapeHTML(item.content) : ""}</textarea>
+
+      <button class="action" id="saveKnowledgeButton">
+        ${item ? "Enregistrer" : "Ajouter à Knowledge"}
+      </button>
+
+      ${item ? `
+        <button class="action secondary" id="cancelKnowledgeEdit">
+          Annuler
+        </button>
+      ` : ""}
+    </div>
+
+    <div class="content-panel">
+      <h2>Ma base de connaissances</h2>
+
+      <input id="knowledgeSearch" type="search"
+        placeholder="Rechercher une information...">
+
+      <div id="knowledgeList"></div>
+    </div>
+  `;
+
+  displayKnowledge();
+}
+
+function saveKnowledge() {
+  const title = getElement("knowledgeTitle").value.trim();
+  const category = getElement("knowledgeCategory").value.trim();
+  const content = getElement("knowledgeContent").value.trim();
+
+  if (!title || !content) {
+    alert("Veuillez renseigner un titre et un contenu.");
+    return;
+  }
+
+  if (editingKnowledgeId) {
+    const item = db.knowledge.find(
+      entry => entry.id === editingKnowledgeId
+    );
+
+    if (!item) return;
+
+    Object.assign(item, {
+      title,
+      category,
+      content,
+      updatedAt: new Date().toISOString()
+    });
+  } else {
+    db.knowledge.push({
+      id: createId(),
+      title,
+      category,
+      content,
+      createdAt: new Date().toISOString()
+    });
+  }
+
+  editingKnowledgeId = null;
+
+  if (saveData()) renderKnowledge();
+}
+
+function displayKnowledge() {
+  const list = getElement("knowledgeList");
+  const search = getElement("knowledgeSearch").value
+    .trim()
+    .toLowerCase();
+
+  const items = db.knowledge.filter(item =>
+    [item.title, item.category, item.content]
+      .some(value => String(value || "").toLowerCase().includes(search))
+  );
+
+  if (!items.length) {
+    list.innerHTML = '<p class="empty">Aucune information trouvée.</p>';
+    return;
+  }
+
+  list.innerHTML = items.map(item => `
+    <div class="task-item">
+      <strong>${escapeHTML(item.title)}</strong>
+
+      <div class="task-meta">
+        ${escapeHTML(item.category || "Sans catégorie")}
+      </div>
+
+      <p>${escapeHTML(item.content).replace(/\n/g, "<br>")}</p>
+
+      <button class="action"
+        data-knowledge-edit="${escapeHTML(item.id)}">
+        Modifier
+      </button>
+
+      <button class="action secondary"
+        data-knowledge-delete="${escapeHTML(item.id)}">
+        Supprimer
+      </button>
+    </div>
+  `).join("");
+}
+
+function editKnowledge(id) {
+  editingKnowledgeId = id;
+  renderKnowledge();
+}
+
+function cancelKnowledgeEdit() {
+  editingKnowledgeId = null;
+  renderKnowledge();
+}
+
+function deleteKnowledge(id) {
+  db.knowledge = db.knowledge.filter(item => item.id !== id);
+
+  if (saveData()) renderKnowledge();
+}
+
 function renderPlaceholder(page) {
   const definition = pages[page];
 
