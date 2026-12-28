@@ -1060,7 +1060,7 @@ function renderFinance() {
       <h2>Budget mensuel</h2>
       <p>Budget défini : ${formatMoney(budget)}</p>
       <p>Dépensé : ${formatMoney(expenses)}</p>
-      <div style="height:8px;background:#292323;border-radius:8px;margin:15px 0;overflow:hidden">
+      <div style="height:8px;background:var(--progress-track);border-radius:8px;margin:15px 0;overflow:hidden">
         <div style="height:100%;width:${progress}%;background:#792d40"></div>
       </div>
       <input id="financeBudget" type="number" min="0"
