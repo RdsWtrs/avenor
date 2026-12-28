@@ -1001,7 +1001,26 @@ document.addEventListener("click", event => {
     navigate(navButton.dataset.page);
     return;
   }
+if (event.target.closest("#addProjectButton")) {
+    createProject();
+    return;
+  }
 
+  const projectToggle = event.target.closest("[data-project-toggle]");
+
+  if (projectToggle) {
+    toggleProject(projectToggle.dataset.projectToggle);
+    return;
+  }
+
+  const projectDelete = event.target.closest("[data-project-delete]");
+
+  if (projectDelete) {
+    if (confirm("Supprimer ce projet ?")) {
+      deleteProject(projectDelete.dataset.projectDelete);
+    }
+    return;
+  }
   if (event.target.closest("#addTaskButton")) {
     createTask();
     return;
