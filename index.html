@@ -1442,21 +1442,202 @@ function exportAvenorData() {
   URL.revokeObjectURL(url);
 }
 
+
 function importAvenorData(file) {
+  if (!file) return;
+
+  // Limite de sécurité : 10 Mo
+  if (file.size > 10 * 1024 * 1024) {
+    alert("Fichier trop volumineux (maximum 10 Mo).");
+    return;
+  }
+
+  if (file.type && file.type !== "application/json") {
+    alert("Veuillez sélectionner une sauvegarde JSON.");
+    return;
+  }
+
   const reader = new FileReader();
+
+  reader.onerror = () => {
+    alert("Impossible de lire le fichier.");
+  };
 
   reader.onload = event => {
     try {
       const backup = JSON.parse(event.target.result);
 
+      // Vérification générale
       if (
+        !backup ||
+        typeof backup !== "object" ||
+        Array.isArray(backup) ||
         backup.application !== "AVENOR" ||
+        backup.version !== 1 ||
         !backup.database ||
-        typeof backup.database !== "object"
+        typeof backup.database !== "object" ||
+        Array.isArray(backup.database)
       ) {
-        throw new Error("Fichier AVENOR invalide.");
+        throw new Error("Structure de sauvegarde invalide.");
       }
 
+      const imported = backup.database;
+
+      // Vérification des collections
+      const collections = [
+        "tasks",
+        "money",
+        "events",
+        "projects",
+        "notes",
+        "knowledge"
+      ];
+
+      for (const name of collections) {
+        if (
+          imported[name] !== undefined &&
+          !Array.isArray(imported[name])
+        ) {
+          throw new Error("Collection invalide : " + name);
+        }
+      }
+
+      // Vérification des champs obligatoires
+      const validRecord = (item, fields) =>
+        item &&
+        typeof item === "object" &&
+        !Array.isArray(item) &&
+        fields.every(field =>
+          typeof item[field] === "string" &&
+          item[field].trim() !== ""
+        );
+
+      const data = {
+        ...emptyData,
+        ...imported
+      };
+
+      if (
+        !data.tasks.every(item =>
+          validRecord(item, ["id", "title"]) &&
+          typeof item.done === "boolean"
+        ) ||
+        !data.projects.every(item =>
+          validRecord(item, ["id", "title"])
+        ) ||
+        !data.notes.every(item =>
+          validRecord(item, ["id", "title", "content"])
+        ) ||
+        !data.knowledge.every(item =>
+          validRecord(item, ["id", "title", "content"])
+        ) ||
+        !data.events.every(item =>
+          validRecord(item, ["id", "title", "date"])
+        ) ||
+        !data.money.every(item =>
+          validRecord(item, ["id", "date"]) &&
+          ["income", "expense"].includes(item.type) &&
+          typeof item.amount === "number" &&
+          Number.isFinite(item.amount) &&
+          item.amount > 0
+        )
+      ) {
+        throw new Error("Certaines données sont invalides.");
+      }
+
+      // Vérification du budget
+      if (
+        typeof data.budget !== "number" ||
+        !Number.isFinite(data.budget) ||
+        data.budget < 0
+      ) {
+        throw new Error("Budget invalide.");
+      }
+
+      // Vérification du thème
+      let safeTheme = null;
+
+      if (backup.theme !== undefined) {
+        if (
+          !backup.theme ||
+          typeof backup.theme !== "object" ||
+          Array.isArray(backup.theme)
+        ) {
+          throw new Error("Thème invalide.");
+        }
+
+        safeTheme = {};
+
+        for (const key of Object.keys(AVENOR_THEME_DEFAULTS)) {
+          const value = backup.theme[key];
+
+          if (value !== undefined) {
+            if (
+              typeof value !== "string" ||
+              !/^#[0-9a-fA-F]{6}$/.test(value)
+            ) {
+              throw new Error("Couleur invalide.");
+            }
+
+            safeTheme[key] = value;
+          }
+        }
+      }
+
+      const safeUsername = backup.username ?? "";
+
+      if (
+        typeof safeUsername !== "string" ||
+        safeUsername.length > 100
+      ) {
+        throw new Error("Nom utilisateur invalide.");
+      }
+
+      // Confirmation avant restauration
+      if (!confirm(
+        "Restaurer cette sauvegarde ? Les données actuelles seront remplacées."
+      )) return;
+
+      // Protection de la base actuelle
+      const previousDb = db;
+
+      db = data;
+
+      if (!saveData()) {
+        db = previousDb;
+        return;
+      }
+
+      // Application du thème validé
+      if (safeTheme) {
+        localStorage.setItem(
+          "avenor_theme",
+          JSON.stringify(safeTheme)
+        );
+
+        applyAvenorTheme(safeTheme);
+      }
+
+      localStorage.setItem(
+        "avenorUsername",
+        safeUsername
+      );
+
+      alert("Sauvegarde restaurée avec succès.");
+
+      navigate(currentPage);
+
+    } catch (error) {
+      console.error("AVENOR — Import error:", error);
+
+      alert(
+        "Impossible de restaurer cette sauvegarde : fichier invalide."
+      );
+    }
+  };
+
+  reader.readAsText(file);
+}
       if (!confirm(
         "Restaurer cette sauvegarde ? Les données actuelles seront remplacées."
       )) return;
