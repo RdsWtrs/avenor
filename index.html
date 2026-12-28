@@ -1374,7 +1374,7 @@ const AVENOR_THEME_DEFAULTS = {
   "--progress-track": "#292323",
   "--progress-fill": "#792d40"
 };
-
+applyAvenorTheme(getAvenorTheme());
 function applyAvenorTheme(theme) {
   Object.entries(AVENOR_THEME_DEFAULTS).forEach(([key, fallback]) => {
     const value = theme[key] || fallback;
