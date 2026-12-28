@@ -1417,6 +1417,99 @@ function renderSettings() {
     ["--progress-fill", "Progression Finance"]
   ];
 
+function exportAvenorData() {
+  const backup = {
+    application: "AVENOR",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    database: db,
+    theme: getAvenorTheme(),
+    username: localStorage.getItem("avenorUsername") || ""
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "avenor-backup.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+function importAvenorData(file) {
+  const reader = new FileReader();
+
+  reader.onload = event => {
+    try {
+      const backup = JSON.parse(event.target.result);
+
+      if (
+        backup.application !== "AVENOR" ||
+        !backup.database ||
+        typeof backup.database !== "object"
+      ) {
+        throw new Error("Fichier AVENOR invalide.");
+      }
+
+      if (!confirm(
+        "Restaurer cette sauvegarde ? Les données actuelles seront remplacées."
+      )) return;
+
+      const imported = backup.database;
+
+      const restored = {
+        ...emptyData,
+        ...imported,
+        tasks: Array.isArray(imported.tasks) ? imported.tasks : [],
+        money: Array.isArray(imported.money) ? imported.money : [],
+        events: Array.isArray(imported.events) ? imported.events : [],
+        projects: Array.isArray(imported.projects) ? imported.projects : [],
+        notes: Array.isArray(imported.notes) ? imported.notes : [],
+        knowledge: Array.isArray(imported.knowledge) ? imported.knowledge : [],
+        budget: Number(imported.budget) || 0
+      };
+
+      const previousDb = db;
+
+      db = restored;
+
+      if (!saveData()) {
+        db = previousDb;
+        return;
+      }
+
+      if (backup.theme) {
+        localStorage.setItem(
+          "avenor_theme",
+          JSON.stringify(backup.theme)
+        );
+        applyAvenorTheme(backup.theme);
+      }
+
+      localStorage.setItem(
+        "avenorUsername",
+        backup.username || ""
+      );
+
+      alert("Sauvegarde restaurée avec succès.");
+
+      navigate(currentPage);
+
+    } catch (error) {
+      alert("Impossible de restaurer cette sauvegarde : fichier invalide.");
+      console.error(error);
+    }
+  };
+
+  reader.readAsText(file);
+}
+
   getElement("pageContent").innerHTML = `
     <div class="welcome">
       <h2>Settings</h2>
