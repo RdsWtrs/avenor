@@ -1614,7 +1614,19 @@ function importAvenorData(file) {
 
     alert("Profil enregistré.");
   });
+getElement("exportAvenorButton").addEventListener("click", () => {
+  exportAvenorData();
+});
 
+getElement("importAvenorFile").addEventListener("change", event => {
+  const file = event.target.files[0];
+
+  if (file) {
+    importAvenorData(file);
+  }
+
+  event.target.value = "";
+});
   getElement("saveThemeButton").addEventListener("click", () => {
     const newTheme = { ...AVENOR_THEME_DEFAULTS };
 
