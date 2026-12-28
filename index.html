@@ -1270,6 +1270,31 @@ document.addEventListener("click", event => {
     navigate(navButton.dataset.page);
     return;
   }
+  if (event.target.closest("#saveEventButton")) {
+    saveEvent();
+    return;
+  }
+
+  if (event.target.closest("#cancelEventEdit")) {
+    cancelEventEdit();
+    return;
+  }
+
+  const eventEdit = event.target.closest("[data-event-edit]");
+
+  if (eventEdit) {
+    editEvent(eventEdit.dataset.eventEdit);
+    return;
+  }
+
+  const eventDelete = event.target.closest("[data-event-delete]");
+
+  if (eventDelete) {
+    if (confirm("Supprimer cet événement ?")) {
+      deleteEvent(eventDelete.dataset.eventDelete);
+    }
+    return;
+  }
   if (event.target.closest("#saveNoteButton")) {
     saveNote();
     return;
