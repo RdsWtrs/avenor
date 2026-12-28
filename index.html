@@ -395,7 +395,8 @@ function loadData() {
       projects: Array.isArray(data.projects) ? data.projects : [],
       notes: Array.isArray(data.notes) ? data.notes : [],
      knowledge: Array.isArray(data.knowledge) ? data.knowledge : [],
-budget: Number(data.budget) || 0
+      budget: Number(data.budget) || 0
+    };
   } catch (error) {
     console.error("AVENOR — Loading error:", error);
     return structuredClone(emptyData);
