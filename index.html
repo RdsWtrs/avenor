@@ -1056,6 +1056,149 @@ function deleteTransaction(id) {
   if (saveData()) renderFinance();
 }
 
+/* ==========================================
+   CALENDAR MODULE
+========================================== */
+
+let editingEventId = null;
+
+function renderCalendar() {
+  const event = db.events.find(item => item.id === editingEventId);
+
+  getElement("pageContent").innerHTML = `
+    <div class="welcome">
+      <h2>Calendar</h2>
+      <p>Gardez le contrôle sur vos rendez-vous et vos échéances.</p>
+    </div>
+
+    <div class="content-panel">
+      <h2>${event ? "Modifier le rendez-vous" : "Nouvel événement"}</h2>
+
+      <input id="eventTitle" type="text"
+        placeholder="Titre de l'événement"
+        value="${event ? escapeHTML(event.title) : ""}">
+
+      <input id="eventDate" type="date"
+        value="${event ? escapeHTML(event.date) : ""}">
+
+      <input id="eventTime" type="time"
+        value="${event ? escapeHTML(event.time || "") : ""}">
+
+      <textarea id="eventDescription"
+        placeholder="Description ou informations complémentaires">${event ? escapeHTML(event.description) : ""}</textarea>
+
+      <button class="action" id="saveEventButton">
+        ${event ? "Enregistrer" : "Ajouter à Calendar"}
+      </button>
+
+      ${event ? `
+        <button class="action secondary" id="cancelEventEdit">
+          Annuler
+        </button>
+      ` : ""}
+    </div>
+
+    <div class="content-panel">
+      <h2>Mes événements</h2>
+      <div id="eventList"></div>
+    </div>
+  `;
+
+  displayEvents();
+}
+
+function saveEvent() {
+  const title = getElement("eventTitle").value.trim();
+  const date = getElement("eventDate").value;
+  const time = getElement("eventTime").value;
+  const description = getElement("eventDescription").value.trim();
+
+  if (!title || !date) {
+    alert("Veuillez renseigner au minimum un titre et une date.");
+    return;
+  }
+
+  if (editingEventId) {
+    const event = db.events.find(item => item.id === editingEventId);
+    if (!event) return;
+
+    Object.assign(event, {
+      title,
+      date,
+      time,
+      description,
+      updatedAt: new Date().toISOString()
+    });
+  } else {
+    db.events.push({
+      id: createId(),
+      title,
+      date,
+      time,
+      description,
+      createdAt: new Date().toISOString()
+    });
+  }
+
+  editingEventId = null;
+
+  if (saveData()) renderCalendar();
+}
+
+function displayEvents() {
+  const list = getElement("eventList");
+
+  const events = [...db.events].sort((a, b) => {
+    return `${a.date} ${a.time || ""}`.localeCompare(
+      `${b.date} ${b.time || ""}`
+    );
+  });
+
+  if (!events.length) {
+    list.innerHTML = '<p class="empty">Aucun événement prévu.</p>';
+    return;
+  }
+
+  list.innerHTML = events.map(event => `
+    <div class="task-item">
+      <strong>${escapeHTML(event.title)}</strong>
+
+      <div class="task-meta">
+        ${new Date(event.date + "T00:00:00").toLocaleDateString("fr-FR")}
+        ${event.time ? " · " + escapeHTML(event.time) : ""}
+      </div>
+
+      <p>${escapeHTML(event.description || "")}</p>
+
+      <button class="action"
+        data-event-edit="${escapeHTML(event.id)}">
+        Modifier
+      </button>
+
+      <button class="action secondary"
+        data-event-delete="${escapeHTML(event.id)}">
+        Supprimer
+      </button>
+    </div>
+  `).join("");
+}
+
+function editEvent(id) {
+  editingEventId = id;
+  renderCalendar();
+}
+
+function cancelEventEdit() {
+  editingEventId = null;
+  renderCalendar();
+}
+
+function deleteEvent(id) {
+  db.events = db.events.filter(item => item.id !== id);
+
+  if (saveData()) renderCalendar();
+}
+
 function renderPlaceholder(page) {
   const definition = pages[page];
 
