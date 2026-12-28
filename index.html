@@ -1124,6 +1124,31 @@ document.addEventListener("click", event => {
     navigate(navButton.dataset.page);
     return;
   }
+  if (event.target.closest("#saveNoteButton")) {
+    saveNote();
+    return;
+  }
+
+  if (event.target.closest("#cancelNoteEdit")) {
+    cancelNoteEdit();
+    return;
+  }
+
+  const noteEdit = event.target.closest("[data-note-edit]");
+
+  if (noteEdit) {
+    editNote(noteEdit.dataset.noteEdit);
+    return;
+  }
+
+  const noteDelete = event.target.closest("[data-note-delete]");
+
+  if (noteDelete) {
+    if (confirm("Supprimer cette note ?")) {
+      deleteNote(noteDelete.dataset.noteDelete);
+    }
+    return;
+  }
 if (event.target.closest("#addProjectButton")) {
     createProject();
     return;
