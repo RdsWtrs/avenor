@@ -840,7 +840,24 @@ document.addEventListener("click", event => {
   }
 
   const toggleButton = event.target.closest("[data-toggle]");
+  if (event.target.closest("#saveBudgetButton")) {
+    saveFinanceBudget();
+    return;
+  }
 
+  if (event.target.closest("#addTransactionButton")) {
+    addTransaction();
+    return;
+  }
+
+  const financeDeleteButton = event.target.closest("[data-finance-delete]");
+
+  if (financeDeleteButton) {
+    if (confirm("Supprimer cette transaction ?")) {
+      deleteTransaction(financeDeleteButton.dataset.financeDelete);
+    }
+    return;
+  }
   if (toggleButton) {
     toggleTask(toggleButton.dataset.toggle);
     return;
