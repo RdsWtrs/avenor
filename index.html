@@ -612,8 +612,167 @@ function displayTasks() {
 }
 
 /* ==========================================
-   MODULE PLACEHOLDERS
+   FINANCE ENGINE
 ========================================== */
+
+function formatMoney(value) {
+  return Number(value || 0).toLocaleString("fr-FR", {
+    style: "currency",
+    currency: "EUR"
+  });
+}
+
+function renderFinance() {
+  const now = new Date();
+  const month = now.getMonth();
+  const year = now.getFullYear();
+
+  const transactions = db.money.filter(item => {
+    const date = new Date(item.date + "T12:00:00");
+    return date.getMonth() === month && date.getFullYear() === year;
+  });
+
+  const income = transactions
+    .filter(item => item.type === "income")
+    .reduce((sum, item) => sum + Number(item.amount), 0);
+
+  const expenses = transactions
+    .filter(item => item.type === "expense")
+    .reduce((sum, item) => sum + Number(item.amount), 0);
+
+  const balance = income - expenses;
+  const budget = Number(db.budget) || 0;
+  const remaining = budget - expenses;
+  const progress = budget > 0
+    ? Math.min((expenses / budget) * 100, 100)
+    : 0;
+
+  const history = [...db.money].sort((a, b) =>
+    new Date(b.date) - new Date(a.date)
+  );
+
+  getElement("pageContent").innerHTML = `
+    <div class="welcome">
+      <h2>Financial overview</h2>
+      <p>Gardez le contrôle de vos revenus, dépenses et budgets.</p>
+    </div>
+
+    <div class="stats">
+      <div class="card">
+        <small>Revenus du mois</small>
+        <strong>${formatMoney(income)}</strong>
+      </div>
+      <div class="card">
+        <small>Dépenses du mois</small>
+        <strong>${formatMoney(expenses)}</strong>
+      </div>
+      <div class="card">
+        <small>Solde du mois</small>
+        <strong>${formatMoney(balance)}</strong>
+      </div>
+      <div class="card">
+        <small>Budget restant</small>
+        <strong>${formatMoney(remaining)}</strong>
+      </div>
+    </div>
+
+    <div class="content-panel">
+      <h2>Budget mensuel</h2>
+      <p>Budget défini : ${formatMoney(budget)}</p>
+      <p>Dépensé : ${formatMoney(expenses)}</p>
+      <div style="height:8px;background:#292323;border-radius:8px;margin:15px 0;overflow:hidden">
+        <div style="height:100%;width:${progress}%;background:#792d40"></div>
+      </div>
+      <input id="financeBudget" type="number" min="0"
+        step="0.01" placeholder="Définir votre budget mensuel">
+      <button class="action" id="saveBudgetButton">
+        Enregistrer le budget
+      </button>
+    </div>
+
+    <div class="content-panel">
+      <h2>Nouvelle transaction</h2>
+      <select id="financeType">
+        <option value="expense">Dépense</option>
+        <option value="income">Revenu</option>
+      </select>
+      <input id="financeAmount" type="number" min="0.01"
+        step="0.01" placeholder="Montant en euros">
+      <input id="financeCategory" type="text"
+        placeholder="Catégorie (ex : alimentation)">
+      <input id="financeDescription" type="text"
+        placeholder="Description">
+      <input id="financeDate" type="date" value="${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}">
+      <button class="action" id="addTransactionButton">
+        Ajouter la transaction
+      </button>
+    </div>
+
+    <div class="content-panel">
+      <h2>Historique des transactions</h2>
+      <div id="financeHistory">
+        ${history.length ? history.map(item => `
+          <div class="task-item">
+            <strong>${escapeHTML(item.category || "Autre")}</strong>
+            <p>${escapeHTML(item.description || "")}</p>
+            <div class="task-meta">
+              ${new Date(item.date + "T12:00:00").toLocaleDateString("fr-FR")}
+              · ${item.type === "income" ? "Revenu" : "Dépense"}
+            </div>
+            <strong>${item.type === "income" ? "+" : "−"}${formatMoney(item.amount)}</strong>
+            <button class="action secondary"
+              data-finance-delete="${escapeHTML(item.id)}">
+              Supprimer
+            </button>
+          </div>
+        `).join("") : '<p class="empty">Aucune transaction enregistrée.</p>'}
+      </div>
+    </div>
+  `;
+}
+
+function addTransaction() {
+  const amount = Number(
+    getElement("financeAmount").value
+  );
+
+  const date = getElement("financeDate").value;
+
+  if (!Number.isFinite(amount) || amount <= 0 || !date) {
+    alert("Veuillez saisir un montant et une date valides.");
+    return;
+  }
+
+  db.money.push({
+    id: createId(),
+    type: getElement("financeType").value,
+    amount,
+    category: getElement("financeCategory").value.trim(),
+    description: getElement("financeDescription").value.trim(),
+    date
+  });
+
+  if (saveData()) renderFinance();
+}
+
+function saveFinanceBudget() {
+  const value = Number(getElement("financeBudget").value);
+
+  if (!Number.isFinite(value) || value < 0) {
+    alert("Veuillez saisir un budget valide.");
+    return;
+  }
+
+  db.budget = value;
+
+  if (saveData()) renderFinance();
+}
+
+function deleteTransaction(id) {
+  db.money = db.money.filter(item => item.id !== id);
+
+  if (saveData()) renderFinance();
+}
 
 function renderPlaceholder(page) {
   const definition = pages[page];
