@@ -486,12 +486,44 @@ function renderDashboard() {
 }
 
 function updateDashboard() {
+  const now = new Date();
+  const month = now.getMonth();
+  const year = now.getFullYear();
+
+  const transactions = db.money.filter(item => {
+    const date = new Date(item.date + "T12:00:00");
+    return date.getMonth() === month &&
+           date.getFullYear() === year;
+  });
+
+  const income = transactions
+    .filter(item => item.type === "income")
+    .reduce((sum, item) => sum + Number(item.amount), 0);
+
+  const expenses = transactions
+    .filter(item => item.type === "expense")
+    .reduce((sum, item) => sum + Number(item.amount), 0);
+
+  const budget = Number(db.budget) || 0;
+
   const values = {
     taskCount: db.tasks.filter(task => !task.done).length,
     projectCount: db.projects.length,
     noteCount: db.notes.length,
-    eventCount: db.events.length
+    eventCount: db.events.length,
+    incomeCount: formatMoney(income),
+    expenseCount: formatMoney(expenses),
+    balanceCount: formatMoney(income - expenses),
+    remainingCount: formatMoney(budget - expenses)
   };
+
+  Object.entries(values).forEach(([id, value]) => {
+    const element = getElement(id);
+    if (element) element.textContent = value;
+  });
+}
+
+
 
   Object.entries(values).forEach(([id, value]) => {
     const element = getElement(id);
