@@ -1421,6 +1421,31 @@ document.addEventListener("click", event => {
     navigate(navButton.dataset.page);
     return;
   }
+  if (event.target.closest("#saveKnowledgeButton")) {
+    saveKnowledge();
+    return;
+  }
+
+  if (event.target.closest("#cancelKnowledgeEdit")) {
+    cancelKnowledgeEdit();
+    return;
+  }
+
+  const knowledgeEdit = event.target.closest("[data-knowledge-edit]");
+
+  if (knowledgeEdit) {
+    editKnowledge(knowledgeEdit.dataset.knowledgeEdit);
+    return;
+  }
+
+  const knowledgeDelete = event.target.closest("[data-knowledge-delete]");
+
+  if (knowledgeDelete) {
+    if (confirm("Supprimer cette information ?")) {
+      deleteKnowledge(knowledgeDelete.dataset.knowledgeDelete);
+    }
+    return;
+  }
   if (event.target.closest("#saveEventButton")) {
     saveEvent();
     return;
