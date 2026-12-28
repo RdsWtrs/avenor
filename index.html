@@ -1425,7 +1425,11 @@ document.addEventListener("click", event => {
     saveKnowledge();
     return;
   }
-
+document.addEventListener("input", event => {
+  if (event.target.id === "knowledgeSearch") {
+    displayKnowledge();
+  }
+});
   if (event.target.closest("#cancelKnowledgeEdit")) {
     cancelKnowledgeEdit();
     return;
