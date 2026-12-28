@@ -1349,16 +1349,75 @@ function renderKnowledge() {
    SETTINGS MODULE
 ========================================== */
 
+
+const AVENOR_THEME_DEFAULTS = {
+  "--bg": "#211A16",
+  "--panel": "#30251F",
+  "--panel2": "#3D2D24",
+  "--border": "#514034",
+  "--text": "#E5D5C2",
+  "--muted": "#B09A84",
+  "--accent": "#A36F50",
+  "--accent-light": "#C5A582",
+  "--sidebar": "#1B1511",
+  "--nav-hover": "#3B2B22",
+  "--nav-active": "#493426",
+  "--secondary": "#49372B",
+  "--secondary-hover": "#604936",
+  "--progress-track": "#292323",
+  "--progress-fill": "#792d40"
+};
+
+function applyAvenorTheme(theme) {
+  Object.entries(AVENOR_THEME_DEFAULTS).forEach(([key, fallback]) => {
+    const value = theme[key] || fallback;
+
+    if (/^#[0-9a-fA-F]{6}$/.test(value)) {
+      document.documentElement.style.setProperty(key, value);
+    }
+  });
+}
+
+function getAvenorTheme() {
+  try {
+    return {
+      ...AVENOR_THEME_DEFAULTS,
+      ...JSON.parse(localStorage.getItem("avenor_theme") || "{}")
+    };
+  } catch (error) {
+    return { ...AVENOR_THEME_DEFAULTS };
+  }
+}
+
 function renderSettings() {
+  const theme = getAvenorTheme();
+
+  const colors = [
+    ["--bg", "Fond général"],
+    ["--panel", "Panneaux"],
+    ["--panel2", "Panneaux secondaires"],
+    ["--sidebar", "Barre latérale"],
+    ["--border", "Bordures"],
+    ["--text", "Texte principal"],
+    ["--muted", "Texte secondaire"],
+    ["--accent", "Accentuation"],
+    ["--accent-light", "Accentuation claire"],
+    ["--nav-hover", "Navigation au survol"],
+    ["--nav-active", "Navigation active"],
+    ["--secondary", "Boutons secondaires"],
+    ["--secondary-hover", "Boutons secondaires au survol"],
+    ["--progress-track", "Fond des progressions"],
+    ["--progress-fill", "Progression Finance"]
+  ];
+
   getElement("pageContent").innerHTML = `
     <div class="welcome">
       <h2>Settings</h2>
-      <p>Configurez votre espace personnel AVENOR.</p>
+      <p>Personnalisez votre espace AVENOR.</p>
     </div>
 
     <div class="content-panel">
-      <h2>Préférences générales</h2>
-      <p>Personnalisez votre expérience AVENOR.</p>
+      <h2>Profil</h2>
 
       <label for="avenorUsername">Nom d'utilisateur</label>
       <input id="avenorUsername"
@@ -1366,7 +1425,45 @@ function renderSettings() {
         placeholder="Votre nom">
 
       <button class="action" id="saveSettingsButton">
-        Enregistrer les préférences
+        Enregistrer le profil
+      </button>
+    </div>
+
+    <div class="content-panel">
+      <h2>Personnalisation visuelle</h2>
+      <p>Modifiez chaque couleur de votre interface.</p>
+
+      <div id="avenorColorSettings">
+        ${colors.map(([key, label]) => `
+          <div style="
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:15px;
+            padding:10px 0;
+            border-bottom:1px solid var(--border);
+          ">
+            <label for="theme_${key.replace("--", "")}">
+              ${label}
+            </label>
+
+            <input
+              type="color"
+              id="theme_${key.replace("--", "")}"
+              data-theme-key="${key}"
+              value="${theme[key]}"
+              style="width:55px;height:35px;cursor:pointer;"
+            >
+          </div>
+        `).join("")}
+      </div>
+
+      <button class="action" id="saveThemeButton">
+        Enregistrer l'apparence
+      </button>
+
+      <button class="action secondary" id="resetThemeButton">
+        Réinitialiser les couleurs
       </button>
     </div>
 
@@ -1378,8 +1475,8 @@ function renderSettings() {
     </div>
   `;
 
-  const savedName = localStorage.getItem("avenorUsername") || "";
-  getElement("avenorUsername").value = savedName;
+  getElement("avenorUsername").value =
+    localStorage.getItem("avenorUsername") || "";
 
   getElement("saveSettingsButton").addEventListener("click", () => {
     localStorage.setItem(
@@ -1387,7 +1484,28 @@ function renderSettings() {
       getElement("avenorUsername").value.trim()
     );
 
-    alert("Préférences enregistrées.");
+    alert("Profil enregistré.");
+  });
+
+  getElement("saveThemeButton").addEventListener("click", () => {
+    const newTheme = { ...AVENOR_THEME_DEFAULTS };
+
+    document.querySelectorAll("[data-theme-key]").forEach(input => {
+      newTheme[input.dataset.themeKey] = input.value;
+    });
+
+    localStorage.setItem("avenor_theme", JSON.stringify(newTheme));
+    applyAvenorTheme(newTheme);
+
+    alert("Apparence enregistrée.");
+  });
+
+  getElement("resetThemeButton").addEventListener("click", () => {
+    localStorage.removeItem("avenor_theme");
+    applyAvenorTheme(AVENOR_THEME_DEFAULTS);
+    renderSettings();
+
+    alert("Apparence réinitialisée.");
   });
 }
 
