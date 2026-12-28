@@ -661,6 +661,118 @@ function displayTasks() {
 }
 
 /* ==========================================
+   PROJECTS MODULE
+========================================== */
+
+function renderProjects() {
+  getElement("pageContent").innerHTML = `
+    <div class="welcome">
+      <h2>Project management</h2>
+      <p>Centralisez vos projets, vos objectifs et votre progression.</p>
+    </div>
+
+    <div class="content-panel">
+      <h2>Nouveau projet</h2>
+
+      <input id="projectTitle" type="text"
+        placeholder="Nom du projet">
+
+      <textarea id="projectDescription"
+        placeholder="Description du projet"></textarea>
+
+      <select id="projectPriority">
+        <option value="normal">Priorité normale</option>
+        <option value="high">Priorité haute</option>
+        <option value="low">Priorité basse</option>
+      </select>
+
+      <button class="action" id="addProjectButton">
+        Créer le projet
+      </button>
+    </div>
+
+    <div class="content-panel">
+      <h2>Mes projets</h2>
+      <div id="projectList"></div>
+    </div>
+  `;
+
+  displayProjects();
+}
+
+function createProject() {
+  const title = getElement("projectTitle").value.trim();
+  const description = getElement("projectDescription").value.trim();
+  const priority = getElement("projectPriority").value;
+
+  if (!title) {
+    alert("Veuillez saisir un nom de projet.");
+    return;
+  }
+
+  db.projects.push({
+    id: createId(),
+    title,
+    description,
+    priority,
+    status: "À faire",
+    createdAt: new Date().toISOString()
+  });
+
+  if (saveData()) renderProjects();
+}
+
+function displayProjects() {
+  const list = getElement("projectList");
+
+  if (!db.projects.length) {
+    list.innerHTML =
+      '<p class="empty">Aucun projet pour le moment.</p>';
+    return;
+  }
+
+  list.innerHTML = db.projects.map(project => `
+    <div class="task-item">
+      <strong>${escapeHTML(project.title)}</strong>
+      <p>${escapeHTML(project.description)}</p>
+
+      <div class="task-meta">
+        Priorité : ${escapeHTML(project.priority)}
+        · Statut : ${escapeHTML(project.status)}
+      </div>
+
+      <button class="action"
+        data-project-toggle="${escapeHTML(project.id)}">
+        Changer le statut
+      </button>
+
+      <button class="action secondary"
+        data-project-delete="${escapeHTML(project.id)}">
+        Supprimer
+      </button>
+    </div>
+  `).join("");
+}
+
+function toggleProject(id) {
+  const project = db.projects.find(item => item.id === id);
+  if (!project) return;
+
+  const statuses = ["À faire", "En cours", "Terminé"];
+  const index = statuses.indexOf(project.status);
+
+  project.status = statuses[(index + 1) % statuses.length];
+
+  if (saveData()) renderProjects();
+}
+
+function deleteProject(id) {
+  db.projects = db.projects.filter(item => item.id !== id);
+
+  if (saveData()) renderProjects();
+}
+
+/* ==========================================
    FINANCE ENGINE
 ========================================== */
 
