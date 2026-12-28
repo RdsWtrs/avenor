@@ -1638,54 +1638,7 @@ function importAvenorData(file) {
 
   reader.readAsText(file);
 }
-      const imported = backup.database;
-
-      const restored = {
-        ...emptyData,
-        ...imported,
-        tasks: Array.isArray(imported.tasks) ? imported.tasks : [],
-        money: Array.isArray(imported.money) ? imported.money : [],
-        events: Array.isArray(imported.events) ? imported.events : [],
-        projects: Array.isArray(imported.projects) ? imported.projects : [],
-        notes: Array.isArray(imported.notes) ? imported.notes : [],
-        knowledge: Array.isArray(imported.knowledge) ? imported.knowledge : [],
-        budget: Number(imported.budget) || 0
-      };
-
-      const previousDb = db;
-
-      db = restored;
-
-      if (!saveData()) {
-        db = previousDb;
-        return;
-      }
-
-      if (backup.theme) {
-        localStorage.setItem(
-          "avenor_theme",
-          JSON.stringify(backup.theme)
-        );
-        applyAvenorTheme(backup.theme);
-      }
-
-      localStorage.setItem(
-        "avenorUsername",
-        backup.username || ""
-      );
-
-      alert("Sauvegarde restaurée avec succès.");
-
-      navigate(currentPage);
-
-    } catch (error) {
-      alert("Impossible de restaurer cette sauvegarde : fichier invalide.");
-      console.error(error);
-    }
-  };
-
-  reader.readAsText(file);
-}
+     
 
   getElement("pageContent").innerHTML = `
     <div class="welcome">
