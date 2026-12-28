@@ -773,6 +773,127 @@ function deleteProject(id) {
 }
 
 /* ==========================================
+   NOTES MODULE
+========================================== */
+
+let editingNoteId = null;
+
+function renderNotes() {
+  const note = db.notes.find(item => item.id === editingNoteId);
+
+  getElement("pageContent").innerHTML = `
+    <div class="welcome">
+      <h2>Notes</h2>
+      <p>Capturez vos idées et retrouvez vos informations importantes.</p>
+    </div>
+
+    <div class="content-panel">
+      <h2>${note ? "Modifier la note" : "Nouvelle note"}</h2>
+
+      <input id="noteTitle" type="text"
+        placeholder="Titre de la note"
+        value="${note ? escapeHTML(note.title) : ""}">
+
+      <textarea id="noteContent"
+        placeholder="Écrivez votre note ici...">${note ? escapeHTML(note.content) : ""}</textarea>
+
+      <button class="action" id="saveNoteButton">
+        ${note ? "Enregistrer les modifications" : "Créer la note"}
+      </button>
+
+      ${note ? `
+        <button class="action secondary" id="cancelNoteEdit">
+          Annuler
+        </button>
+      ` : ""}
+    </div>
+
+    <div class="content-panel">
+      <h2>Mes notes</h2>
+      <div id="noteList"></div>
+    </div>
+  `;
+
+  displayNotes();
+}
+
+function saveNote() {
+  const title = getElement("noteTitle").value.trim();
+  const content = getElement("noteContent").value.trim();
+
+  if (!title || !content) {
+    alert("Veuillez remplir le titre et le contenu.");
+    return;
+  }
+
+  if (editingNoteId) {
+    const note = db.notes.find(item => item.id === editingNoteId);
+    if (!note) return;
+
+    note.title = title;
+    note.content = content;
+    note.updatedAt = new Date().toISOString();
+  } else {
+    db.notes.push({
+      id: createId(),
+      title,
+      content,
+      createdAt: new Date().toISOString()
+    });
+  }
+
+  editingNoteId = null;
+
+  if (saveData()) renderNotes();
+}
+
+function displayNotes() {
+  const list = getElement("noteList");
+
+  if (!db.notes.length) {
+    list.innerHTML = '<p class="empty">Aucune note pour le moment.</p>';
+    return;
+  }
+
+  list.innerHTML = db.notes.map(note => `
+    <div class="task-item">
+      <strong>${escapeHTML(note.title)}</strong>
+      <p>${escapeHTML(note.content).replace(/\n/g, "<br>")}</p>
+
+      <div class="task-meta">
+        Modifiée le : ${new Date(note.updatedAt || note.createdAt).toLocaleDateString("fr-FR")}
+      </div>
+
+      <button class="action"
+        data-note-edit="${escapeHTML(note.id)}">
+        Modifier
+      </button>
+
+      <button class="action secondary"
+        data-note-delete="${escapeHTML(note.id)}">
+        Supprimer
+      </button>
+    </div>
+  `).join("");
+}
+
+function editNote(id) {
+  editingNoteId = id;
+  renderNotes();
+}
+
+function cancelNoteEdit() {
+  editingNoteId = null;
+  renderNotes();
+}
+
+function deleteNote(id) {
+  db.notes = db.notes.filter(note => note.id !== id);
+
+  if (saveData()) renderNotes();
+}
+
+/* ==========================================
    FINANCE ENGINE
 ========================================== */
 
