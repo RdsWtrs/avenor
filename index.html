@@ -1345,6 +1345,52 @@ function renderKnowledge() {
   displayKnowledge();
 }
 
+/* ==========================================
+   SETTINGS MODULE
+========================================== */
+
+function renderSettings() {
+  getElement("pageContent").innerHTML = `
+    <div class="welcome">
+      <h2>Settings</h2>
+      <p>Configurez votre espace personnel AVENOR.</p>
+    </div>
+
+    <div class="content-panel">
+      <h2>Préférences générales</h2>
+      <p>Personnalisez votre expérience AVENOR.</p>
+
+      <label for="avenorUsername">Nom d'utilisateur</label>
+      <input id="avenorUsername"
+        type="text"
+        placeholder="Votre nom">
+
+      <button class="action" id="saveSettingsButton">
+        Enregistrer les préférences
+      </button>
+    </div>
+
+    <div class="content-panel">
+      <h2>Informations système</h2>
+      <p>Application : AVENOR</p>
+      <p>Version : 1.0</p>
+      <p>Stockage : Local</p>
+    </div>
+  `;
+
+  const savedName = localStorage.getItem("avenorUsername") || "";
+  getElement("avenorUsername").value = savedName;
+
+  getElement("saveSettingsButton").addEventListener("click", () => {
+    localStorage.setItem(
+      "avenorUsername",
+      getElement("avenorUsername").value.trim()
+    );
+
+    alert("Préférences enregistrées.");
+  });
+}
+
 function saveKnowledge() {
   const title = getElement("knowledgeTitle").value.trim();
   const category = getElement("knowledgeCategory").value.trim();
