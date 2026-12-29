@@ -3,6 +3,15 @@
 <html lang="fr">
 <head>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> 
+ <script>
+const SUPABASE_URL = "https://ffweqgsvkamqhjwhvohd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_e9IuAIPDYwrk_4b5firCiw_gNfRfjmp";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
